@@ -1,0 +1,16 @@
+# secrets and personal data: never commit
+.env
+exports/
+exports_anonymized/
+cache/
+browser_profile/
+debug/
+session_notes.json
+demo_notes.json
+digest.html
+themes_*.json
+# generated
+demo_exports/
+__pycache__/
+.pytest_cache/
+.venv/

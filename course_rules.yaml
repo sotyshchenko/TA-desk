@@ -1,0 +1,77 @@
+# TA Desk settings for one course. Edit freely; no code changes needed.
+course: Introduction to Econometrics 2026/27
+
+# Where data comes from: "files" (Moodle exports in exports/) or "api" (needs a
+# web-service token in .env, then press Sync now or run  py sync_api.py).
+source: files
+moodle_course: "Introduction to Econometrics"   # matched against your Moodle course names
+# moodle_course_id: 1234                        # optional: the number after id= in the course URL
+
+# Pass mark is NOT stated in the syllabus. Confirm with the course lead.
+pass_threshold: 60
+total_cap: 100
+# Letter grades for the predicted total (minimum points for each). This is the common
+# Ukrainian ECTS scale; CHECK it against your institution's official scale and edit if different.
+grade_scale:
+  A: 90
+  B: 82
+  C: 74
+  D: 64
+  E: 60
+  FX: 35
+  F: 0
+
+# No projection until at least this many points have been graded for a student
+# (with only HW1 graded, a projection would be noise).
+min_points_for_projection: 10
+
+# Optional: only show these students (emails), e.g. your own grading group.
+# Leave empty to see the whole course.
+my_students: []
+
+components:
+  homework:
+    pattern: '^(HW|Homework)\s*\d+'     # matches item names like "HW1", "HW 2"
+    count: 5
+    points_each: 4                      # + up to 1 bonus each (max grade 5 in Moodle)
+    bonus_cap_total: 5
+    late_penalty_per_day: 1
+    zero_after_days: 4
+  quizzes:
+    pattern: '^Quiz\s*\d+'
+    count: 8
+    points_each: 5
+    best_of: 5
+  midterm:
+    pattern: 'Midterm'
+    points: 35
+  project:
+    pattern: '(Pitch|Report|Presentation|Project)'
+    points: 20
+    parts: {Pitch: 5, Report: 5, Presentation: 10}   # matched by item name
+
+# Recurring-feedback themes, matched by keywords in your grading comments.
+# Works offline. With an LLM key set, themes.py can find new ones too.
+themes:
+  - name: Uses causal wording ("effect", "impact") instead of association
+    keywords: ['associative wording', 'association', 'rather than “effects”', 'not effects', 'positive effect', 'impact income']
+  - name: Doesn't discuss the form of a relationship (linear or not, outliers)
+    keywords: ['form of each relationship', 'form of the', 'linear or not', 'linear or curved', 'direction and form']
+  - name: R-squared missing or misinterpreted
+    keywords: ['r-squared', 'r squared']
+  - name: Units missing (income is in USD 10,000)
+    keywords: ['usd 10,000', 'actual units', 'with units', 'use the actual units']
+  - name: Covariance matrix diagonal / covariances not interpreted
+    keywords: ['diagonal', 'covariance matrix']
+  - name: Log transform not justified, or zeros dropped
+    keywords: ['log transformation', 'log-transform', 'log(x + 1)', 'log(1 +', 'drops all zero', 'dropping zeros']
+  - name: Normality test run on a binary variable
+    keywords: ['binary variable', 'binary (0/1)', 'is binary', "can’t be normally distributed", "can't be normally distributed"]
+  - name: Implausible ages near 0 not flagged as data errors
+    keywords: ['ages close to 0', 'age 0', 'age = 1', 'aged 0']
+  - name: Intercept interpreted outside the data
+    keywords: ['intercept']
+  - name: Interpretations hidden in code comments or cut off
+    keywords: ['cut off', 'outside the code chunks', 'code comments']
+  - name: Homework not submitted on Moodle
+    keywords: ['submit your homework', 'submit your homeworks', 'submit on moodle', 'in moodle, not only', 'both in lovable and moodle']
