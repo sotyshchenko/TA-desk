@@ -128,6 +128,7 @@ judgment calls; most of the code was generated, then run, checked and corrected 
 - Switch to the API once a web-service token is available
 - Reminders to students who haven't submitted (needs messaging permissions)
 - Several courses in one view
+- Polish viz
 
 ## License
 
